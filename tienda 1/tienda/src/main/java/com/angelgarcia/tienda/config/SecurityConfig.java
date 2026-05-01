@@ -37,10 +37,11 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/register", "/register/save", "/css/**", "/js/**", "/images/**").permitAll()
                         .requestMatchers(
-                                "/clientes/eliminar/**", "/productos/eliminar/**", "/usuarios/eliminar/**",
-                                "/clientes/nuevo/**", "/productos/nuevo/**", "/usuarios/nuevo/**",
-                                "/clientes/editar/**", "/productos/editar/**", "/usuarios/editar/**",
-                                "/clientes/guardar/**", "/productos/guardar/**", "/usuarios/guardar/**"
+                                "/clientes/eliminar/**", "/productos/eliminar/**", "/usuarios/eliminar/**","/ventas/eliminar/**","/detalles/eliminar/**",
+                                "/clientes/nuevo/**", "/productos/nuevo/**", "/usuarios/nuevo/**","/ventas/nuevo/**","/detalles/nuevo/**",
+                                "/clientes/editar/**", "/productos/editar/**", "/usuarios/editar/**","/ventas/editar/**","/detalles/editar/**",
+                                "/clientes/guardar/**", "/productos/guardar/**", "/usuarios/guardar/**","/ventas/guardar/**","/detalles/guardar/**"
+
                         ).hasRole("ADMIN")
                         .requestMatchers("/home", "/clientes/**", "/productos/**", "/usuarios/**", "/ventas/**", "/detalles/**").hasAnyRole("ADMIN", "USER")
                         .anyRequest().authenticated()
