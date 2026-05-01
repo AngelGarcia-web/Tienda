@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Angel Garcia - Iniciar Sesión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --primary: #1a2a44; --accent: #21c3d1; --bg: #f4f7f9; }
+        body {
+            background-color: var(--bg);
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+            border: none;
+        }
+        .login-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2c3e50 100%);
+            padding: 40px 20px;
+            color: white;
+            text-align: center;
+        }
+        .login-body { padding: 40px; }
+        .form-label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 12px;
+            border: 1px solid #e1e8ed;
+            transition: 0.3s;
+        }
+        .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(33, 195, 209, 0.1);
+        }
+        .btn-login {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            width: 100%;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .btn-login:hover {
+            background: #1baebc;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 195, 209, 0.3);
+        }
+        .alert-custom {
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="login-header">
+        <h2 class="fw-bold mb-1">Bienvenido</h2>
+        <p class="small opacity-75 mb-0">Sistema de Inventario</p>
+    </div>
+
+    <div class="login-body">
+        <div th:if="${param.error}" class="alert alert-danger alert-custom mb-4 text-center">
+            Usuario o contraseña incorrecta
+        </div>
+
+        <div th:if="${param.logout}" class="alert alert-success alert-custom mb-4 text-center">
+            Sesión cerrada correctamente
+        </div>
+
+        <div th:if="${param.success}" class="alert alert-success alert-custom mb-4 text-center">
+            Usuario registrado exitosamente
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label for="username" class="form-label">Usuario</label>
+                <input type="text" id="username" name="username" class="form-control"
+                       placeholder="Tu nombre de usuario" required autofocus>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" id="password" name="password" class="form-control"
+                       placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-login mb-3">INGRESAR AL SISTEMA</button>
+
+            <div class="text-center mt-2">
+                <span class="small text-muted">¿No tienes cuenta?</span>
+                <a th:href="@{/register}" class="small text-decoration-none fw-bold" style="color: var(--accent);">Regístrate aquí</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

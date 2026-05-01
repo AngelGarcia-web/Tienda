@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda Angel Garcia - Panel de Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root { --primary: #1a2a44; --accent: #21c3d1; --bg: #f4f7f9; --text-muted: #64748b; }
+        body { background-color: var(--bg); font-family: 'Inter', sans-serif; min-height: 100vh; }
+
+        /* Navbar Estilizada */
+        .navbar { background: var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 1rem 2rem; }
+        .navbar-brand { font-weight: 700; letter-spacing: -0.5px; color: white !important; }
+        .welcome-text { color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(135deg, var(--primary) 0%, #2c3e50 100%); padding: 60px 0; color: white; border-radius: 0 0 40px 40px; margin-bottom: 40px; }
+
+        /* Grid de Menú */
+        .menu-card {
+            background: white;
+            border: none;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+        }
+        .menu-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(33, 195, 209, 0.15); border-bottom: 4px solid var(--accent); }
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: #f1f5f9;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: var(--primary);
+            transition: 0.3s;
+        }
+        .menu-card:hover .icon-box { background: var(--accent); color: white; }
+        .menu-title { color: var(--primary); font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+        .menu-desc { color: var(--text-muted); font-size: 0.85rem; line-height: 1.4; }
+
+        .btn-logout { border-radius: 10px; font-weight: 600; font-size: 0.85rem; background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-logout:hover { background: #ef4444; border-color: #ef4444; color: white; }
+    </style>
+</head>
+<body>
+
+<!-- Header Navigation -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><i class="bi bi-shop me-2"></i>TIENDA ANGEL GARCIA</a>
+        <div class="d-flex align-items-center">
+            <span class="welcome-text me-3 d-none d-md-block">Bienvenido, <strong th:text="${ussername}">Usuario</strong></span>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn btn-logout px-3">Cerrar Sesión</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Greeting -->
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="display-5 fw-bold mb-2">Panel de Administración</h1>
+        <p class="lead opacity-75">Selecciona un módulo para gestionar la operación del negocio</p>
+    </div>
+</section>
+
+<!-- Menu Grid -->
+<main class="container">
+    <div class="row g-4 mb-5">
+
+        <!-- Ventas -->
+        <div class="col-md-4 col-sm-6">
+            <a th:href="@{/ventas}" class="menu-card">
+                <div class="icon-box"><i class="bi bi-cart-check"></i></div>
+                <div class="menu-title">Ventas</div>
+                <p class="menu-desc">Registrar transacciones, facturación y consulta de historial de ventas.</p>
+            </a>
+        </div>
+
+        <!-- Productos -->
+        <div class="col-md-4 col-sm-6">
+            <a th:href="@{/productos}" class="menu-card">
+                <div class="icon-box"><i class="bi bi-box-seam"></i></div>
+                <div class="menu-title">Productos</div>
+                <p class="menu-desc">Gestión de inventario, precios, stock y catálogo de productos.</p>
+            </a>
+        </div>
+
+        <!-- Clientes -->
+        <div class="col-md-4 col-sm-6">
+            <a th:href="@{/clientes}" class="menu-card">
+                <div class="icon-box"><i class="bi bi-people"></i></div>
+                <div class="menu-title">Clientes</div>
+                <p class="menu-desc">Directorio de clientes, registro de DPI y datos de contacto.</p>
+            </a>
+        </div>
+
+        <!-- Usuarios -->
+        <div class="col-md-4 col-sm-6">
+            <a th:href="@{/usuarios}" class="menu-card">
+                <div class="icon-box"><i class="bi bi-shield-lock"></i></div>
+                <div class="menu-title">Seguridad</div>
+                <p class="menu-desc">Control de acceso, gestión de usuarios, roles y contraseñas.</p>
+            </a>
+        </div>
+
+        <!-- Reportes/Detalles (Opcional) -->
+        <div class="col-md-4 col-sm-6">
+            <a th:href="@{/detalles}" class="menu-card">
+                <div class="icon-box"><i class="bi bi-receipt"></i></div>
+                <div class="menu-title">Detalles de Venta</div>
+                <p class="menu-desc">Análisis detallado de artículos por factura y cantidades vendidas.</p>
+            </a>
+        </div>
+
+        <!-- Perfil / Info -->
+        <div class="col-md-4 col-sm-6">
+            <div class="menu-card" style="cursor: default;">
+                <div class="icon-box"><i class="bi bi-info-circle"></i></div>
+                <div class="menu-title">Estado del Sistema</div>
+                <p class="menu-desc text-success"><strong>Activo</strong> - Conectado a base de datos de Tienda.</p>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="text-center py-4 text-muted small">
+    &copy; 2026 Tienda Angel Garcia - Sistema de Gestión Interna
+</footer>
+
+</body>
+</html>

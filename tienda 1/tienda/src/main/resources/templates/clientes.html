@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda - Listado de Clientes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --primary: #1a2a44; --bg: #f4f7f9; }
+        body { background-color: var(--bg); }
+        .table thead { background-color: var(--primary); color: white; }
+        .card-search { border-radius: 12px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="container py-5">
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary fw-bold">Gestión de Clientes</h2>
+    <div>
+        <a th:href="@{/home}" class="btn btn-outline-primary me-2">Volver al Inicio</a>
+        <a th:href="@{/clientes/nuevo}" class="btn btn-success">+ Nuevo Cliente</a>
+    </div>
+</div>
+<div class="card card-search mb-4">
+    <div class="card-body">
+        <form th:action="@{/clientes/buscar}" method="get" class="row g-3">
+            <div class="col-md-4">
+                <input type="number" name="dpiCliente" class="form-control" placeholder="Buscar por DPI..." required>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-dark">Buscar</button>
+                <a th:href="@{/clientes}" class="btn btn-secondary">Limpiar</a>
+            </div>
+        </form>
+    </div>
+</div>
+<div th:if="${error}" class="alert alert-warning alert-dismissible fade show" role="alert">
+    <span th:text="${error}"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+<div class="bg-white p-3 rounded shadow-sm">
+    <table class="table table-hover align-middle">
+        <thead>
+        <tr>
+            <th>DPI</th>
+            <th>Nombre Completo</th>
+            <th>Dirección</th>
+            <th>Estado</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${clienteEncontrado}" class="table-info">
+            <td th:text="${clienteEncontrado.dpiCliente}" class="fw-bold"></td>
+            <td th:text="${clienteEncontrado.nombreCliente} + ' ' + ${clienteEncontrado.apellidoCliente}"></td>
+            <td th:text="${clienteEncontrado.direccion}"></td>
+            <td>
+                <span th:class="${clienteEncontrado.estado} ? 'badge bg-success' : 'badge bg-danger'"
+                      th:text="${clienteEncontrado.estado} ? 'Activo' : 'Inactivo'"></span>
+            </td>
+            <td class="text-center">
+                <a th:href="@{/clientes/editar/{dpiCliente}(dpiCliente=${clienteEncontrado.dpiCliente})}" class="btn btn-sm btn-warning">Editar</a>
+            </td>
+        </tr>
+        <tr th:each="c : ${clientes}" th:if="${clienteEncontrado == null}">
+            <td th:text="${c.dpiCliente}"></td>
+            <td th:text="${c.nombreCliente} + ' ' + ${c.apellidoCliente}"></td>
+            <td th:text="${c.direccion}"></td>
+            <td>
+                <span th:class="${c.estado} ? 'badge bg-success' : 'badge bg-danger'"
+                      th:text="${c.estado} ? 'Activo' : 'Inactivo'"></span>
+            </td>
+            <td class="text-center">
+                <div class="btn-group">
+                    <a th:href="@{/clientes/editar/{dpiCliente}(dpiCliente=${c.dpiCliente})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                    <a th:href="@{/clientes/eliminar/{dpiCliente}(dpiCliente=${c.dpiCliente})}" sec:authorize="hasRole('ADMIN')" class="btn btn-sm btn-outline-danger" onclick="return confirm('¿Eliminar cliente?')">Borrar</a>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

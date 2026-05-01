@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${modoEdicion} ? 'Editar Producto' : 'Nuevo Producto'"></title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --primary: #1a2a44; --accent: #21c3d1; --bg: #f4f7f9; }
+        body { background-color: var(--bg); font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; align-items: center; }
+        .form-container { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); width: 100%; max-width: 600px; margin: auto; border: none; }
+        .form-header { background: linear-gradient(135deg, var(--primary) 0%, #2c3e50 100%); padding: 35px; color: white; text-align: center; }
+        .form-body { padding: 40px; }
+        .label-custom { font-weight: 600; color: var(--primary); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 8px; }
+        .form-control { border-radius: 10px; padding: 12px; border: 1px solid #e1e8ed; }
+        .btn-save { background: var(--accent); color: white; border: none; padding: 14px; border-radius: 10px; font-weight: 700; width: 100%; transition: 0.3s; }
+        .btn-save:hover { background: #1baebc; transform: translateY(-2px); }
+        .error-hint { color: #dc3545; font-size: 0.75rem; font-weight: 500; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="form-header">
+        <h3 class="mb-0" th:text="${modoEdicion} ? 'Actualizar Producto' : 'Nuevo Producto'"></h3>
+        <p class="small opacity-75 mt-2">Gestione la información técnica y comercial del producto</p>
+    </div>
+
+    <div class="form-body">
+        <form th:action="${modoEdicion} ? @{/productos/actualizar/{codigoProducto}(codigoProducto=${productos.codigoProducto})} : @{/productos/guardar}"
+              th:object="${productos}" method="post">
+
+            <div class="mb-4" th:if="${modoEdicion}">
+                <label class="label-custom">Código de Producto</label>
+                <input type="text" th:field="*{codigoProducto}" class="form-control" readonly>
+            </div>
+
+            <div class="mb-4">
+                <label class="label-custom">Nombre del Producto</label>
+                <input type="text" th:field="*{nombreProducto}" class="form-control" placeholder="Ej. Computadora Laptop">
+                <div class="error-hint" th:if="${#fields.hasErrors('nombreProducto')}" th:errors="*{nombreProducto}"></div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <label class="label-custom">Precio de Venta (Q)</label>
+                    <input type="number" step="0.01" th:field="*{precio}" class="form-control" placeholder="0.00">
+                    <div class="error-hint" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <label class="label-custom">Existencia (Stock)</label>
+                    <input type="number" th:field="*{stock}" class="form-control" placeholder="1">
+                    <div class="error-hint" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}"></div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <div class="form-check form-switch p-0 d-flex align-items-center">
+                    <input class="form-check-input ms-0 me-2" type="checkbox" th:field="*{estado}" id="estadoSwitch" style="width: 2.5em; height: 1.2em;">
+                    <label class="form-check-label fw-semibold" for="estadoSwitch" style="color: var(--primary);">Producto disponible para venta</label>
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" class="btn-save mb-3" th:text="${modoEdicion} ? 'Guardar Cambios' : 'Registrar Producto'"></button>
+                <a th:href="@{/productos}" class="btn btn-link w-100 text-decoration-none text-muted small">Regresar al inventario</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

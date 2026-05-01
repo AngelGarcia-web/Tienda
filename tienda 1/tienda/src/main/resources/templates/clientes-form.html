@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${modoEdicion} ? 'Actualizar Cliente' : 'Nuevo Cliente'"></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --primary: #1a2a44; --accent: #21c3d1; --bg: #f4f7f9; }
+        body { background-color: var(--bg); display: flex; align-items: center; min-height: 100vh; }
+        .form-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; max-width: 600px; margin: auto; }
+        .form-header { background: var(--primary); color: white; padding: 25px; text-align: center; }
+        .form-body { padding: 30px; }
+        .label-custom { font-weight: 600; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; }
+        .error-msg { color: #dc3545; font-size: 0.75rem; margin-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="form-card">
+    <div class="form-header">
+        <h3 class="mb-0" th:text="${modoEdicion} ? 'Editar Cliente' : 'Nuevo Registro'"></h3>
+    </div>
+
+    <div class="form-body">
+        <form th:action="${modoEdicion} ? @{/clientes/actualizar/{dpiCliente}(dpiCliente=${clientes.dpiCliente})} : @{/clientes/guardar}"
+              th:object="${clientes}" method="post">
+
+            <div class="mb-3">
+                <label class="label-custom">Número de DPI</label>
+                <input type="number" th:field="*{dpiCliente}" class="form-control" th:readonly="${modoEdicion}" placeholder="Ingrese 13 dígitos">
+                <div class="error-msg" th:if="${#fields.hasErrors('dpiCliente')}" th:errors="*{dpiCliente}"></div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="label-custom">Nombres</label>
+                    <input type="text" th:field="*{nombreCliente}" class="form-control">
+                    <div class="error-msg" th:if="${#fields.hasErrors('nombreCliente')}" th:errors="*{nombreCliente}"></div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="label-custom">Apellidos</label>
+                    <input type="text" th:field="*{apellidoCliente}" class="form-control">
+                    <div class="error-msg" th:if="${#fields.hasErrors('apellidoCliente')}" th:errors="*{apellidoCliente}"></div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="label-custom">Dirección Completa</label>
+                <input type="text" th:field="*{direccion}" class="form-control">
+                <div class="error-msg" th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}"></div>
+            </div>
+
+            <div class="mb-4">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" th:field="*{estado}" id="estado">
+                    <label class="form-check-label fw-bold" for="estado">Cliente Activo</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" th:text="${modoEdicion} ? 'Guardar Cambios' : 'Registrar Cliente'"></button>
+            <a th:href="@{/clientes}" class="btn btn-link w-100 mt-2 text-muted">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
